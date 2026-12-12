@@ -19,7 +19,7 @@ export default {
             body: JSON.stringify({ model, temperature, messages: [{ role: "user", content: prompt }] }),
             signal: AbortSignal.timeout(timeoutMs),
         });
-        const body = await res.json() as any;
+        const body = await res.json().catch(() => null) as any;
         if (!res.ok) throw new Error(`LLM request failed (${res.status}): ${body?.error?.message ?? res.statusText}`);
         return body.choices?.[0]?.message?.content ?? null;
     },
