@@ -8,6 +8,7 @@ dist
 
 extra-plugins/*.js
 data/output/*
+data/
 
 # code coverage
 coverage
@@ -36,6 +37,4 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # Finder (MacOS) folder config
 .DS_Store
 
-data/input/done/
-data/input/failed/
 CLAUDE.md

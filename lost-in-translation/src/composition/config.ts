@@ -1,0 +1,36 @@
+import { includes, output, z } from "zod";
+import { DEFAULT_TEMPLATE } from "@/core/prompt";
+import type { AppConfig } from "@/core/types";
+
+const component = z.object({
+    component: z.string().min(1),
+    parameters: z.record(z.string(), z.unknown()).default({}),
+});
+
+const promptTemplate = z.string()
+    .refine(t => t.includes("{text}"), "promptTemplate must contain {text}")
+    .default(DEFAULT_TEMPLATE);
+
+const configSchema = z.object({
+    service: z.object({
+        name: z.string().optional(),
+        targetLanguage: z.string().min(1),
+        promptTemplate: promptTemplate,
+    }),
+    pluginDir: z.string().optional().default("./plugins"),
+    input: component,
+    output: component,
+    llm: component
+    
+}) satisfies z.ZodType<AppConfig>
+
+
+
+export async function loadConfig(configFile: string | undefined = process.env.CONFIG_FROM) {
+    if (!configFile) throw new Error("Missing config path CONFIG_FROM");
+
+    const config = configSchema.parse(Bun.YAML.parse(await Bun.file(configFile).text()));
+    console.log("config file",  config);
+
+    return config;
+}
