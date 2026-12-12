@@ -33,5 +33,8 @@ export function buildPrompt(msg: Message, settings: ServiceSettings): string {
 }
 
 export function cleanResponse(raw: string) {
-    return raw;
+    return raw
+        .replace(/^<text>\s*/i, "")
+        .replace(/\s*<\/text>$/i, "")
+        .trim();
 }
