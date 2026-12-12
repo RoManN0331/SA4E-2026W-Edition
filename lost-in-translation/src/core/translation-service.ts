@@ -58,9 +58,6 @@ export class TranslationService {
         if (!translated) {
             throw new Error(`LLM returned no response for message ${msg.id}`);
         }
-        console.log("Prompt:", prompt);
-        console.log("Raw:", raw);
-        console.log("translated:", translated);
 
         const outgoing: Message = {
             id: msg.id,

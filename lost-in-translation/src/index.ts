@@ -16,7 +16,10 @@ try {
     await translate.start();
     console.log("Lost-In-Translation now running");
 
-    const shutdown = () => translate.stop();
+    const shutdown = async () => {
+        await translate.stop();
+        process.exit(0);
+    };
     process.once("SIGINT", shutdown);
     process.once("SIGTERM", shutdown);
 } catch (err) {
