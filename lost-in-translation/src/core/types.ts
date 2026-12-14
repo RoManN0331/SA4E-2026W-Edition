@@ -18,7 +18,7 @@ export type AppConfig = {
 
 export type ServiceSettings = AppConfig["service"];
 
-// Core interfaces
+// Message format
 
 export interface Message {
     id: string;
@@ -26,8 +26,9 @@ export interface Message {
     text: string;
 };
 
+// Component and Plugin abstractions
+
 export interface Lifecycle {
-    init(params: Record<string, unknown>): Promise<void>;
     open?(): Promise<void>;
     close?(): Promise<void>;
 }
@@ -37,8 +38,6 @@ export interface IncomingMessage {
     onSuccess?(): Promise<void>;
     onError?(error: Error): Promise<void>;
 }
-
-// Dynamic components
 
 export interface InputChannel extends Lifecycle {
     receive(): Promise<IncomingMessage | null>;
@@ -51,5 +50,7 @@ export interface OutputChannel extends Lifecycle {
 export interface LLMProxy extends Lifecycle {
     execute(prompt: string): Promise<string | null>;
 }
+
+export type PluginFactory<T> = (params: Record<string, unknown>) => T;
 
 export type Plugin = InputChannel | OutputChannel | LLMProxy;
