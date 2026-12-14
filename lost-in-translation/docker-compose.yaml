@@ -1,0 +1,14 @@
+services:
+  translator:
+    build: .
+    image: lost-in-translation
+    environment:
+      CONFIG_FROM: ${CONFIG_FROM:-/app/config/example.yaml}
+    volumes:
+      - ./config:/app/config:ro
+      - ./dist/plugins:/app/external-plugins
+      - ./data:/app/data
+    ports:
+      - "3000:3000"
+    extra_hosts:
+    - "host.docker.internal:host-gateway"
