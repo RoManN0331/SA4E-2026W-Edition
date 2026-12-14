@@ -1,0 +1,22 @@
+service:
+  name: stage-3
+  targetLanguage: en
+
+input:
+  component: HTTPInputChannel
+  parameters:
+    port: 3000
+    path: /messages
+
+output:
+  component: FileOutputChannel
+  parameters:
+    directory: ./data/output
+
+llm:
+  component: LLMProxy
+  parameters:
+    baseUrl: http://host.docker.internal:11434/v1
+    model: gemma3:4b
+    temperature: 0
+    timeoutMs: 60000

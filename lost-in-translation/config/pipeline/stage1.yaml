@@ -1,0 +1,23 @@
+service:
+  name: stage-1
+  targetLanguage: ru
+
+input:
+  component: FileInputChannel
+  parameters:
+    directory: ./data/input
+
+output:
+  component: HTTPOutputChannel
+  parameters:
+    url: http://translator-2:3000/messages
+    method: POST
+    timeoutMs: 10000
+
+llm:
+  component: LLMProxy
+  parameters:
+    baseUrl: http://host.docker.internal:11434/v1
+    model: gemma3:4b
+    temperature: 0
+    timeoutMs: 60000

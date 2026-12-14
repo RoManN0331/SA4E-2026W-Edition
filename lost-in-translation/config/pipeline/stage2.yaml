@@ -1,0 +1,24 @@
+service:
+  name: stage-2
+  targetLanguage: ja
+
+input:
+  component: HTTPInputChannel
+  parameters:
+    port: 3000
+    path: /messages
+
+output:
+  component: HTTPOutputChannel
+  parameters:
+    url: http://translator-3:3000/messages
+    method: POST
+    timeoutMs: 10000
+
+llm:
+  component: LLMProxy
+  parameters:
+    baseUrl: http://host.docker.internal:11434/v1
+    model: gemma3:4b
+    temperature: 0
+    timeoutMs: 60000

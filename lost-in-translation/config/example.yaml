@@ -1,6 +1,5 @@
-# Example configuration for one translation service instance 
-# running locally. Using file-based input/output channels,
-# default llm proxy
+# Example configuration for one translation service instance running locally.
+# Using file-based input/output channels (and HTTP alternatives), default llm proxy
 
 service:
   name: example                  # (Optional) instance name, used in logs
@@ -17,14 +16,27 @@ input:
   component: FileInputChannel
   parameters:
     directory: ./data/input      # Directory watched for incoming *.json messages
+# Alternative: receive messages via HTTP POST (OpenAPI documentation at /docs)
+# input:
+#   component: HTTPInputChannel
+#   parameters:
+#     port: 3000                 # Port the HTTP server listens on
+#     path: /messages            # Endpoint messages are sent to
 
 # Output config: how messages are sent
 output:
   component: FileOutputChannel
   parameters:
     directory: ./data/output      # Directory translated messages are written to
+# Alternative: send messages via HTTP to the next service
+# output:
+#   component: HTTPOutputChannel
+#   parameters:
+#     url: http://localhost:3001/messages   # Endpoint of the next service
+#     method: POST                          # HTTP method
+#     timeoutMs: 10000                      # Request timeout in ms
 
-# LLM Config: Proxies promts to an LLM
+# LLM Config: Proxies prompts to an LLM
 llm:
   component: LLMProxy
   parameters:
