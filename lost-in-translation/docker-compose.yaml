@@ -3,7 +3,7 @@ services:
     build: .
     image: lost-in-translation
     environment:
-      CONFIG_FROM: ${CONFIG_FROM:-/app/config/example.yaml}
+      CONFIG_FROM: ${CONFIG_FROM:-/app/config/docker.yaml}
     volumes:
       - ./config:/app/config:ro
       - ./dist/plugins:/app/external-plugins

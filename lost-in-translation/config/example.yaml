@@ -1,0 +1,34 @@
+# Example configuration for one translation service instance 
+# running locally. Using file-based input/output channels,
+# default llm proxy
+
+service:
+  name: example                  # (Optional) instance name, used in logs
+  targetLanguage: ru             # BCP 47 tag the incoming text is translated into
+  # promptTemplate: |            # (Optional) override of the default prompt. Specify {source}, {target}, {text}
+  #   Translate the text inside <text> tags from {source} to {target}.
+  #   Output only the translation.
+  #   <text>{text}</text>
+
+pluginDir: ./external-plugins    # (Optional) load external plugins from this dir
+ 
+# Input config: how messages are received
+input:                          
+  component: FileInputChannel
+  parameters:
+    directory: ./data/input      # Directory watched for incoming *.json messages
+
+# Output config: how messages are sent
+output:
+  component: FileOutputChannel
+  parameters:
+    directory: ./data/output      # Directory translated messages are written to
+
+# LLM Config: Proxies promts to an LLM
+llm:
+  component: LLMProxy
+  parameters:
+    baseUrl: http://localhost:11434/v1  # OpenAI-compatible API endpoint. When using Docker: http://host.docker.internal:11434/v1
+    model: qwen2.5:3b                   # model name
+    temperature: 0                      # temperature parameter
+    timeoutMs: 60000                    # request timeout in ms

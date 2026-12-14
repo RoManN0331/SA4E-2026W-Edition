@@ -1,0 +1,24 @@
+# Example config using MockLLMProxy:
+# Runs without a real LLM
+# MockLLMProxy needs to be loaded as an external plugin.
+
+service:
+  name: mock-test
+  targetLanguage: ru
+
+pluginDir: ./external-plugins
+
+input:
+  component: FileInputChannel
+  parameters:
+    directory: ./data/input
+
+output:
+  component: FileOutputChannel
+  parameters:
+    directory: ./data/output
+
+llm:
+  component: MockLLMProxy
+  parameters:
+    prefix: "[mock]"
