@@ -1,20 +1,24 @@
+import { logger } from "@/composition/logger";
 import { TranslationService } from "@/core/translation-service";
 import { loadConfig } from "@/composition/config";
 import  { loadFromConfig } from "./composition/loader";
 
 try {
     const config = await loadConfig();
-    const { input, output, llm } = await loadFromConfig(config);
+    logger.level = config.logging.level;
+    logger.setBindings({ service: config.service.name ?? "translator" });
+    logger.debug({ config }, "config loaded");
 
+    const { input, output, llm } = await loadFromConfig(config);
     const translate = new TranslationService(
         input,
         output,
         llm,
-        config.service
-    )
+        config.service,
+    );
 
     await translate.start();
-    console.log("Lost-In-Translation now running");
+    logger.info("Lost-In-Translation now running");
 
     const shutdown = async () => {
         await translate.stop();
@@ -23,7 +27,7 @@ try {
     process.once("SIGINT", shutdown);
     process.once("SIGTERM", shutdown);
 } catch (err) {
-    console.error(`Startup failed: ${(err as Error).message}`);
+    logger.error({ err }, "startup failed"); 
     process.exit(1);
 }
 

@@ -14,6 +14,9 @@ export type AppConfig = {
     input: ComponentSpec;
     output: ComponentSpec;
     llm: ComponentSpec;
+    logging: {
+        level: "info" | "debug" | "warn" | "error";
+    };
 };
 
 export type ServiceSettings = AppConfig["service"];

@@ -8,7 +8,10 @@ const component = z.object({
 });
 
 const promptTemplate = z.string()
-    .refine(t => t.includes("{text}"), "promptTemplate must contain {text}")
+    .refine(t => 
+        ["{text}", "{source}", "{target}"].every(s => t.includes(s)),
+        "promptTemplate must contain {text}, {source} and {target}"
+    )
     .default(DEFAULT_TEMPLATE);
 
 const configSchema = z.object({
@@ -20,17 +23,16 @@ const configSchema = z.object({
     pluginDir: z.string().optional(),
     input: component,
     output: component,
-    llm: component
+    llm: component,
+    logging: z.object({
+        level: z.enum(["info", "debug", "warn", "error"]).default("info")
+    }).default({ level: "info" })
     
 }) satisfies z.ZodType<AppConfig>
 
 
-
 export async function loadConfig(configFile: string | undefined = process.env.CONFIG_FROM) {
     if (!configFile) throw new Error("Missing config path CONFIG_FROM");
-
     const config = configSchema.parse(Bun.YAML.parse(await Bun.file(configFile).text()));
-    console.log("config file",  config);
-
     return config;
 }

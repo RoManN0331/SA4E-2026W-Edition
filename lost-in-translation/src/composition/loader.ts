@@ -1,3 +1,4 @@
+import { logger } from "@/composition/logger";
 import type { InputChannel, LLMProxy, OutputChannel, AppConfig, ComponentSpec, Plugin, PluginFactory, Lifecycle } from "@/core/types";
 import { parse, resolve } from "node:path";
 import { readdir } from "node:fs/promises";
@@ -20,7 +21,7 @@ export async function loadFromConfig(config: AppConfig) {
             const name = pluginName(entry);
             if (!name) continue;
             if (pluginFactories.has(name)) {
-                console.warn(`Duplicate plugin detected ${name}. Skipping`);
+                logger.warn({ plugin: name, dir }, "duplicate plugin detected, skipping");
                 continue;
             }
 
@@ -28,12 +29,12 @@ export async function loadFromConfig(config: AppConfig) {
                 const factory = (await import(resolve(dir, entry.name))).default;
                 // Validate Plugin import
                 if (typeof factory !== "function") {
-                    console.warn(`Skipping ${name}: Failed plugin validation`);
+                    logger.warn({ plugin: name }, "default export is not a plugin factory, skipping");
                     continue;
                 }
                 pluginFactories.set(name, factory);
             } catch (err) {
-                console.error(`Error while loading ${name}; ${(err as Error).message}`);
+                logger.error({ plugin: name, err }, "failed to load plugin");
             }
         }
     }

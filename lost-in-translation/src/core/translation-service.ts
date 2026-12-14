@@ -1,3 +1,4 @@
+import { logger } from "@/composition/logger";
 import { parseMessage } from "./message";
 import { buildPrompt, cleanResponse } from "./prompt";
 import type { InputChannel, LLMProxy, Message, OutputChannel, ServiceSettings } from "./types";
@@ -12,7 +13,7 @@ export class TranslationService {
         private readonly input: InputChannel,
         private readonly output: OutputChannel,
         private readonly llm: LLMProxy,
-        private readonly settings: ServiceSettings
+        private readonly settings: ServiceSettings,
     ) {}
 
     async start() {
@@ -21,8 +22,7 @@ export class TranslationService {
         await this.input.open?.(); 
 
         this.running = true;
-        this.loop = this.run().catch(err => console.error("Service loop crashed:", err));
-        
+        this.loop = this.run().catch(err => logger.error({ err }, "Service loop crashed"));   
     }
 
     private async run() {
@@ -38,7 +38,7 @@ export class TranslationService {
                 const error = err instanceof Error 
                     ? err
                     : new Error(String(err))
-                console.error(`[${this.settings.name ?? "translator"}] Failed to handle message:`, error.message);
+                logger.error({ err: error }, "failed to handle message");
                 await req?.onError?.(error);
             }
         }
@@ -46,6 +46,7 @@ export class TranslationService {
 
     private async handle(payload: unknown): Promise<Message> {
         const msg = parseMessage(payload);
+        logger.info({ id: msg.id, lang: msg.language, text: msg.text }, "received");
         
         const prompt = buildPrompt(msg, this.settings);
         const raw = await this.llm.execute(prompt);
@@ -64,8 +65,10 @@ export class TranslationService {
             language: this.settings.targetLanguage,
             text: translated
         };
+        logger.info({ id: msg.id, from: msg.language, to: outgoing.language, text: outgoing.text }, "translated");
 
         await this.output.send(outgoing);
+        logger.info({ id: msg.id }, "sent");
         return outgoing;
     }
 
