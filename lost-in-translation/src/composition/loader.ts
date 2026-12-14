@@ -1,35 +1,55 @@
 import type { InputChannel, LLMProxy, OutputChannel, AppConfig, ComponentSpec, Plugin, PluginFactory, Lifecycle } from "@/core/types";
 import { parse, resolve } from "node:path";
 import { readdir } from "node:fs/promises";
+import type { Dirent } from "node:fs";
+
+const INTERNAL_PLUGIN_DIR = resolve(import.meta.dir, "../../plugins");
 
 const pluginFactories = new Map<string, PluginFactory<Plugin>>();
 
 // Basic plugin loading. Load based on file name. Map of plugins
 export async function loadFromConfig(config: AppConfig) {
+    const dirs = [INTERNAL_PLUGIN_DIR];
+    if (config.pluginDir) dirs.push(config.pluginDir);
 
-    for (const file of await readdir(config.pluginDir, { withFileTypes: true })) {
-        // Load plugin
-        try {
-            if (file.isDirectory()) continue;
-            const pluginName = parse(file.name).name
+    for (const dir of dirs) {
+        const entries = await readdir(dir, { withFileTypes: true })
+            .catch(() => { throw new Error(`Plugin directory not found ${dir}`)});
 
-            const factory = (await import(resolve(config.pluginDir, file.name))).default;
-            // Validate Plugin import
-            if (typeof factory !== "function") {
-                console.warn(`Skipping ${file.name}: Failed plugin validation`);
+        for (const entry of entries) {
+            const name = pluginName(entry);
+            if (!name) continue;
+            if (pluginFactories.has(name)) {
+                console.warn(`Duplicate plugin detected ${name}. Skipping`);
                 continue;
             }
-            pluginFactories.set(pluginName, factory);
-        } catch (err) {
-            console.error(`Error while loading ${file.name}; ${(err as Error).message}`);
+
+            try {
+                const factory = (await import(resolve(dir, entry.name))).default;
+                // Validate Plugin import
+                if (typeof factory !== "function") {
+                    console.warn(`Skipping ${name}: Failed plugin validation`);
+                    continue;
+                }
+                pluginFactories.set(name, factory);
+            } catch (err) {
+                console.error(`Error while loading ${name}; ${(err as Error).message}`);
+            }
         }
     }
-    
+
     return {
         input:  setPlugin<InputChannel>(config.input, isInputChannel),
         output: setPlugin<OutputChannel>(config.output, isOutputChannel),
         llm:    setPlugin<LLMProxy>(config.llm, isLLMProxy)
     }
+}
+
+function pluginName(entry: Dirent<string>) {
+    if (entry.name.startsWith(".")) return null;
+    if (entry.isDirectory()) return entry.name;
+    const { name, ext } = parse(entry.name);
+    return entry.isFile() && new Set([".ts", ".js"]).has(ext) ? name : null;
 }
 
 function setPlugin<T extends Plugin>(
@@ -45,6 +65,7 @@ function setPlugin<T extends Plugin>(
     return instance as T
 }
 
+// InterfaceValidation
 const isLifecycle = (plugin: unknown): plugin is Record<string, unknown> => {
     if (typeof plugin !== "object" || plugin === null) return false;
     const p = plugin as Record<string, unknown>;

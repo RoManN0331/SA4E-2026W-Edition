@@ -17,7 +17,7 @@ const configSchema = z.object({
         targetLanguage: z.string().min(1),
         promptTemplate: promptTemplate,
     }),
-    pluginDir: z.string().optional().default("./plugins"),
+    pluginDir: z.string().optional(),
     input: component,
     output: component,
     llm: component

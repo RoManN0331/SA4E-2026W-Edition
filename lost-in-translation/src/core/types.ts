@@ -10,7 +10,7 @@ export type AppConfig = {
         targetLanguage: string;
         promptTemplate?: string;
     };
-    pluginDir: string
+    pluginDir?: string
     input: ComponentSpec;
     output: ComponentSpec;
     llm: ComponentSpec;
