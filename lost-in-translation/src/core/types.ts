@@ -6,7 +6,7 @@ export type ComponentSpec = {
 
 export type AppConfig = {
     service: {
-        name?: string;
+        name: string;
         targetLanguage: string;
         promptTemplate?: string;
     };
@@ -15,7 +15,8 @@ export type AppConfig = {
     output: ComponentSpec;
     llm: ComponentSpec;
     logging: {
-        level: "info" | "debug" | "warn" | "error";
+        level: "info" | "debug" | "error";
+        outDir?: string;
     };
 };
 

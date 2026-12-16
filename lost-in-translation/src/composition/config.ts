@@ -16,7 +16,7 @@ const promptTemplate = z.string()
 
 const configSchema = z.object({
     service: z.object({
-        name: z.string().optional(),
+        name: z.string().optional().default("translator"),
         targetLanguage: z.string().min(1),
         promptTemplate: promptTemplate,
     }),
@@ -25,7 +25,8 @@ const configSchema = z.object({
     output: component,
     llm: component,
     logging: z.object({
-        level: z.enum(["info", "debug", "warn", "error"]).default("info")
+        level: z.enum(["info", "debug", "error"]).default("info"),
+        outDir: z.string().optional(),
     }).default({ level: "info" })
     
 }) satisfies z.ZodType<AppConfig>
