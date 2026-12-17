@@ -41,6 +41,6 @@ llm:
   component: LLMProxy
   parameters:
     baseUrl: http://localhost:11434/v1  # OpenAI-compatible API endpoint. When using Docker: http://host.docker.internal:11434/v1
-    model: qwen2.5:3b                   # model name
+    model: gemma3:4b                    # model name
     temperature: 0                      # temperature parameter
     timeoutMs: 60000                    # request timeout in ms
