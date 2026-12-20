@@ -2,6 +2,10 @@ service:
   name: stage-1
   targetLanguage: ru
 
+logging:
+  level: debug
+  outDir: ./data/logs
+
 input:
   component: FileInputChannel
   parameters:

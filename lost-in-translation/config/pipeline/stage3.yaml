@@ -2,6 +2,10 @@ service:
   name: stage-3
   targetLanguage: en
 
+logging:
+  level: debug
+  outDir: ./data/logs
+
 input:
   component: HTTPInputChannel
   parameters:

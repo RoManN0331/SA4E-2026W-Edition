@@ -9,7 +9,11 @@ service:
   #   Output only the translation.
   #   <text>{text}</text>
 
-pluginDir: ./external-plugins    # (Optional) load external plugins from this dir
+# pluginDir: ./external-plugins  # (Optional) load external plugins from this dir
+
+# logging:                       # (Optional) configure behavior of the logger.
+#  level: info                   # Set verbosity of the logger (debug, info, error)
+#  outDir: /path/to/logDir      # (Optional) set path to write the logfile to. 
  
 # Input config: how messages are received
 input:                          
