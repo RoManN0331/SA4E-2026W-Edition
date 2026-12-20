@@ -1,0 +1,72 @@
+[
+  {
+    "id": "01a293cc-f517-7001-9c6e-f66827f3f2ac",
+    "category": "ambiguous",
+    "msg": "I saw the man on the mountain with a telescope.",
+    "output": {
+      "id": "01a293cc-f517-7001-9c6e-f66827f3f2ac",
+      "language": "en",
+      "text": "I looked at a man with a telescope in the mountains."
+    }
+  },
+  {
+    "id": "01a293cc-f517-7004-9dbb-dc1b4f1db893",
+    "category": "humorous",
+    "msg": "The ships hung in the sky in much the same way that bricks don't",
+    "output": {
+      "id": "01a293cc-f517-7004-9dbb-dc1b4f1db893",
+      "language": "en",
+      "text": "The ships were stacked in the air like building blocks."
+    }
+  },
+  {
+    "id": "01a293cc-f517-7000-9f8d-d7e8dce177a2",
+    "category": "metaphor",
+    "msg": "All the world's a stage, and all the men and women merely players.",
+    "output": {
+      "id": "01a293cc-f517-7000-9f8d-d7e8dce177a2",
+      "language": "en",
+      "text": "Life is a theater, and people are the actors."
+    }
+  },
+  {
+    "id": "01a293cc-f516-7000-9cbb-2e0d024bfc52",
+    "category": "idiom",
+    "msg": "The early bird  catches the worm.",
+    "output": {
+      "id": "01a293cc-f516-7000-9cbb-2e0d024bfc52",
+      "language": "en",
+      "text": "Early rising is worth three mon."
+    }
+  },
+  {
+    "id": "01a293cc-f517-7003-8d4b-233918dfd4b9",
+    "category": "cultural",
+    "msg": "She called shotgun before anyone else grabbed their bags, so I got stuck in the back seat for the whole road trip.",
+    "output": {
+      "id": "01a293cc-f517-7003-8d4b-233918dfd4b9",
+      "language": "en",
+      "text": "She waited in the back seat, with a luggage carrier, as she got into the driver's seat, since no one had brought any luggage yet, from the window seat far back."
+    }
+  },
+  {
+    "id": "01a293cc-f513-7000-a5ba-3ff9c11c6ccc",
+    "category": "factual",
+    "msg": "In 1969, Apollo 11 landed the first humans on the Moon.",
+    "output": {
+      "id": "01a293cc-f513-7000-a5ba-3ff9c11c6ccc",
+      "language": "en",
+      "text": "In 1969, the Apollo 11 landed humans on the moon for the first time."
+    }
+  },
+  {
+    "id": "01a293cc-f517-7002-bde0-f17bace8e712",
+    "category": "technical",
+    "msg": "Public-key encryption lets anyone encrypt a message with the recipient's public key, while only the matching private key can decrypt it.",
+    "output": {
+      "id": "01a293cc-f517-7002-bde0-f17bace8e712",
+      "language": "en",
+      "text": "Public key cryptography means that messages can be encrypted using the recipient's public key, and only the corresponding private key can decrypt those encrypted messages."
+    }
+  }
+]

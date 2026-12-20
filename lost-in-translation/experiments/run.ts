@@ -18,7 +18,7 @@ const MESSAGES: { category: MessageCategory, msg: string }[] = [
 
 
 const inputs = [];
-const outputs = [];
+const results = [];
 const inputDir = join(DATA_DIR, "input");
 const outputDir = join(DATA_DIR, "output");
 const logDir = join(DATA_DIR, "logs");
@@ -47,16 +47,15 @@ try {
         for (const i of inputs) {
             const file = Bun.file(join(outputDir, `${i.id}.json`));
             if (pending.has(i.id) && await file.exists()) {
-                outputs.push({ ...i, output: await file.json() });
+                results.push({ ...i, output: await file.json() });
                 pending.delete(i.id);
             }
         }
         await Bun.sleep(1_000);
     }
 
-    // Write inputs and outputs files
-    await Bun.write(join(cwd, "inputs.json"), JSON.stringify([...inputs]));
-    await Bun.write(join(cwd, "outputs.json"), JSON.stringify(outputs, null, 2));
+    // Write results
+    await Bun.write(join(cwd, "results.json"), JSON.stringify(results, null, 2));
 
 
 } catch (err) {

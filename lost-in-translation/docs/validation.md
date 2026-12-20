@@ -49,7 +49,7 @@ language (`en`, assuming the first message was sent in English) and preserving t
 
 ## Translation experiment (Task 8)
 
-For the translation experiment, <TODO:N> English input texts convering the categoires: <TODO:categories> were run through the
+For the translation experiment, 7 English input texts convering different linguistic categories were run through the
 [distributed pipeline](#distributed-pipeline-task-7) from Task 7.
 
 - **Model choice**: `gemma3:4b` replaced `qwen2.5:3b`, which got stuck in repetition loops when translating to Japanese, as it presented a difficult task.
