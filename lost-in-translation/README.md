@@ -69,7 +69,7 @@ The 3-stage round-trip pipeline (see [Exercise 1 - Task 7](../exercises/exercise
 ```bash
 docker compose -f docker-compose.pipeline.yaml up --build
 ```
-Messages can be dropped into `data/input` as shown above. In this example, the message is passed through three translation instances (`data/input/` → `stage-1 (ru)` → `stage-2 (ja)` → `stage-3 (en)` → `data/output/`).
+Messages can be dropped into `data/input` as shown above. In this example, the message is passed through three translation instances (`data/input/` --> `stage-1 (ru)` --> `stage-2 (ja)` --> `stage-3 (en)` --> `data/output/`).
 See [Validation](docs/validation.md) for pipeline details and the automated experiment runner.
 
 

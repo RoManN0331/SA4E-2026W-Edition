@@ -6,7 +6,7 @@ The translation service separates its core translation logic from all transport 
 At startup, the composition layer (`src/composition` and `src/index.ts`) reads the YAML configuration, dynamically loads the requested plugins, validates their interface at runtime and injects the created instances into `TranslationService`.
 
 
-<TODO:Add chart image (imported from assets)>
+![Lost-In-Translation architecture diagramm](./assets/lit-architecture.svg)
 
 Since `src/core/` never imports HTTP, filesystem, or provider-specific code, the communcation channels and LLM backends can be swapped or extended with nothing more than changes in configuration files.
 
@@ -42,7 +42,7 @@ Plugins only import types from `src/core/types.ts` . There are never any referen
 On startup, the application validates its config, loads and injects the configured plugins, and calls `TranslationService.start()`. It opens its injected components in the order `llm.open()`, `output.open()`, `input.open()`, ensuring downstream resources are ready before any messages arrive. Following startup, it runs a sequential loop:
 
 ```text
-input.receive() → parseMessage() → buildPrompt() → llm.execute() → cleanResponse() → output.send()
+input.receive() --> parseMessage() --> buildPrompt() --> llm.execute() --> cleanResponse() --> output.send()
 ```
 
 1. `InputChannel.receive()` waits for the incoming messages and returns an `IncomingMessage` containing the raw `payload` along with optional `onSuccess()` and `onError()` callbacks (or `null` when the channel closes).
@@ -112,3 +112,10 @@ This application uses [pino](https://getpino.io/) (`src/composition/logger.ts`) 
 ```
 
 By default log level `info` only logs the lifecycle events without the message content. Use log level `debug` to switch to more verbose logging. The logger can be configured to write to file by setting `logging.outDir` in the config (see [Configuration](#configuration)). 
+
+
+---
+
+| | |
+|:---|---:|
+| <-- [Overview](../README.md) | [Components](components.md) --> |

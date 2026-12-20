@@ -2,10 +2,10 @@
 
 ## Distributed pipeline (Task 7)
 
-The validation pipeline chains three independent Docker container instances in a round t rip tranlsation (en -> ru -> ja -> en). All three call
+The validation pipeline chains three independent Docker container instances in a round trip tranlsation (en --> ru --> ja --> en). All three call
 `gemma3:4b` on the host's Ollama server and communicate exclusively thorugh their configured channels:
 
-<TODO:chart>
+![Distributed pipeline setup](./assets/lit-pipeline-setup.svg)
 
 | Service | Config | Input | Output | Target |
 |---|---|---|---|---|
@@ -14,14 +14,14 @@ The validation pipeline chains three independent Docker container instances in a
 | `translator-3` | [stage3.yaml](../config/pipeline/stage3.yaml) | `HTTPInputChannel` (`:3000/messages`) | `FileOutputChannel` (`./data/output`) | `en` |
 
 **Running the pipeline**:
-Ensure Ollame is running with `gemma3:4b` pulled and then start all three services from the preconfigured Docker Compose pipeline config from within the 
+Ensure Ollama is running with `gemma3:4b` pulled and then start all three services from the preconfigured Docker Compose pipeline config from within the 
 `lost-in-translation/` project directory:
 
 ```bash
 docker compose -f docker-compose.pipeline.yaml up --build
 ```
 
-Send a message by droppting a file into data/input/:
+Send a message by dropping a file into data/input/:
 
 ```bash
 cat << 'EOF' > data/input/sample.json
@@ -53,6 +53,12 @@ For the translation experiment, 7 English input texts convering different lingui
 [distributed pipeline](#distributed-pipeline-task-7) from Task 7.
 
 - **Model choice**: `gemma3:4b` replaced `qwen2.5:3b`, which got stuck in repetition loops when translating to Japanese, as it presented a difficult task.
-- **Key findings**: <TODO:findings>
 
 See [experiments/README.md](../experiments/README.md) for the detailed experiment setup, including used inputs, resulting outputs and answers on the task's questions.
+
+
+---
+
+| | |
+|:---|---:|
+| <-- [Extending](extending.md) | [Experiments](../experiments/README.md) --> |

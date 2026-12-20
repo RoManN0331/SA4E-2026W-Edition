@@ -1,6 +1,6 @@
 # Translation Experiment
 
-During this experiment of the translation service, 7 English input texts convering different linguistic categories were run through the 3-stage pipeline (`en` -> `ru` -> `ja` -> `en`) using a locally hosted `gemma3:4b` LLM.
+During this experiment of the translation service, 7 English input texts convering different linguistic categories were run through the 3-stage pipeline (`en` --> `ru` --> `ja` --> `en`) using a locally hosted `gemma3:4b` LLM.
 
 ## Setup
 

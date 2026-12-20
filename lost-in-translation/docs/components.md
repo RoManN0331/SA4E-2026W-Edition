@@ -187,3 +187,10 @@ llm:
 ```
 
 > Note: `MockLLMProxy` is not built into the Docker image. See  [Extending](extending.md) for more information.
+
+
+---
+
+| | |
+|:---|---:|
+| <-- [Architecture](architecture.md) | [Extending](extending.md) --> |

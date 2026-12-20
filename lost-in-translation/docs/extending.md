@@ -88,3 +88,11 @@ Drop a JSON message into `data/input/` and verify the output written to `data/ou
   "text": "[mock] The early bird catches the worm."
 }
 ```
+
+
+---
+
+| | |
+|:---|---:|
+| <-- [Components](components.md) | [Validation](validation.md) --> |
+
