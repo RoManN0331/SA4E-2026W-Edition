@@ -10,8 +10,8 @@ export default ((params) => {
         async open() {
             await mkdir(directory, { recursive: true });
         },
-            async send(msg) {
-            const file = join(directory, `${msg.id}.json`);
+        async send(msg) {
+            const file = join(directory, `${msg.id.replace(/[^\w.-]/g, "_")}.json`);
             await Bun.write(file, JSON.stringify(msg, null, 2))
         },
     }

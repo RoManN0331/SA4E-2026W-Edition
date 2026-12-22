@@ -2,13 +2,13 @@
 
 ## Overview
 
-The translation service separates its core translation logic from all transport and LLM provider details. The core (`src/core`) only depends on three interfaces: `InputChannel`, `OutputChannel`, `LLMProxy`. Concrete implementations are integrated as independent plugins. This project ships with a few built-in plugins located in `plugins/`, namely: HTTP- and filebased input/output channels and an OpenAI compatible proxy. External plugins that implement the plugin specific contract can be included through a configuratble external directory.
+The translation service separates its core translation logic from all transport and LLM provider details. The core (`src/core`) only depends on three interfaces: `InputChannel`, `OutputChannel`, `LLMProxy`. Concrete implementations are integrated as independent plugins. This project ships with a few built-in plugins located in `plugins/`, namely: HTTP- and filebased input/output channels and an OpenAI compatible proxy. External plugins that implement the plugin specific contract can be included through a configurable external directory.
 At startup, the composition layer (`src/composition` and `src/index.ts`) reads the YAML configuration, dynamically loads the requested plugins, validates their interface at runtime and injects the created instances into `TranslationService`.
 
 
-![Lost-In-Translation architecture diagramm](./assets/lit-architecture.svg)
+![Lost-In-Translation architecture diagram](./assets/lit-architecture.svg)
 
-Since `src/core/` never imports HTTP, filesystem, or provider-specific code, the communcation channels and LLM backends can be swapped or extended with nothing more than changes in configuration files.
+Since `src/core/` never imports HTTP, filesystem, or provider-specific code, the communication channels and LLM backends can be swapped or extended with nothing more than changes in configuration files.
 
 ## Tech stack
 
@@ -52,13 +52,12 @@ input.receive() --> parseMessage() --> buildPrompt() --> llm.execute() --> clean
 5. A new `Message` is created keeping the original `id`, setting `language` to `service.targetLanguage`, and attaching the translated text, then handed to `output.send()`.
 
 If every step succeeds, `onSuccess()` is called. If any step throws, the message is not forwarded, the error is logged, and `onError()` lets the input channel handle the failure (for example, `FileInputChannel` moves the file to `failed/`). On `SIGINT` or `SIGTERM`, `stop()` closes all three components.
-...
 
 ## Component composition
 
 Dynamic component loading and dependency injection are implemented in `src/composition/loader.ts` and `src/index.ts` without using an IoC or DI framework.
 
-Each plugin default-exports a factory function `(params: Record<string, unknown>) => T` matching `PluginFactory<T>`. At startup, `loadFromConfig()`scans the built-in `plugins/` directory and, if configured, an external `pluginDir`.
+Each plugin default-exports a factory function `(params: Record<string, unknown>) => T` matching `PluginFactory<T>`. At startup, `loadFromConfig()` scans the built-in `plugins/` directory and, if configured, an external `pluginDir`.
 This application supports dynamic imports of individual `.ts`/`.js` files or subdirectories containing the plugin code.
 The configured `input`, `output` and `llm` components are resolved by their file (or directory) name, instantiated with their `parameters` and validated at runtime to ensure they expose the required functions.
 
@@ -91,7 +90,7 @@ See [config/example.yaml](../config/example.yaml) for a fully commented referenc
 
 ## Error handling
 
-This application is designed to handle errors gracefully and only exit (exit code `1`) under certain circumstances. Runtime errors during message handling are isolated to the current massage and don't forward a failed or empty translation.
+This application is designed to handle errors gracefully and only exit (exit code `1`) under certain circumstances. Runtime errors during message handling are isolated to the current message and don't forward a failed or empty translation.
 
 | Condition | Behavior | Exit? (Code) | 
 |---|---|---|

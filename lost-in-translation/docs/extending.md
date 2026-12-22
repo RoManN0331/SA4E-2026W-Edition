@@ -11,13 +11,13 @@ The loader calls this factory on startup passing down a map with `parameters` fr
 > Note: Existing plugins only import types from `src/core/types.ts` in order to stay decoupled from the core logic. When adding new plugins only importing types is considered best practice.
 
 | Interface | Required method |
-|---|---|---|
-| `InputChannel` | `receive()` |
+|---|---|
+| `InputChannel`  | `receive()` |
 | `OutputChannel` | `send(message)` |
-| `LLMProxy` | `execute(prompt)` |
+| `LLMProxy`      | `execute(prompt)` |
 
-Optional `open()` and `close()` hooks from the `Lifecycle`type are implemented for each Interface.
-the plugin name is derived from its filename without file extension or the directory name. Duplicate names are skipped.
+Optional `open()` and `close()` hooks from the `Lifecycle` type are implemented for each Interface.
+The plugin name is derived from its filename without file extension or the directory name. Duplicate names are skipped.
 
 ```ts
 import type { LLMProxy, PluginFactory } from "@/core/types";
@@ -41,19 +41,19 @@ export default ((params) => {
 
 ## Adding a component
 
-1. Place a single file (`MyPlugin.ts`) or directory (`MyPlugin/index.ts`) fulfilling the plugin contract in `external-plugins/`.
-2. Bundle the plugin into `dist/plugins/` using the following commmand:
+1. Place a single file (`MyPlugin.ts`) or directory (`MyPlugin/index.ts`) fulfilling the plugin contract into `external-plugins/`.
+2. Bundle the plugin into `dist/plugins/` using the following command:
 ```bash
 bun run build:plugin external-plugins/MyPlugin.ts
 ```
-   For a directory with its own packages, run `bun install --cwd external-plugins/MyPlugin` first. 
+   For a directory with its own packages, run `bun install --cwd external-plugins/MyPlugin` first.
 3. Point `pluginDir` to the external plugin directory and select the component by name in the config:
 ```yaml
-pluginDir: ./external-plugins
+pluginDir: ./dist/plugins/  # if using docker, change to match the internal mount dir
 
-llm:            # llm, input or output
+llm:                        # llm, input or output
   component: MyPlugin
-  parameters:   # custom parameters
+  parameters:               # custom parameters
     prefix: "[custom]"
 ```
 4. Restart the service (no rebuild required for this step)

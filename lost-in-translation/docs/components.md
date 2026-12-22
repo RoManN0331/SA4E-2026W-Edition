@@ -52,7 +52,7 @@ input:
 ```
 
 ### HTTPInputChannel
-Runs an HTTP server ([Hono](https://hono.dev/) using  on `Bun.serve`) accepting incoming JSON messages 
+Runs an HTTP server ([Hono](https://hono.dev/) on `Bun.serve`) accepting incoming JSON messages 
 over a HTTP `POST` endpoint and exposes generated OpenAPI documentation.
 
 | Parameter | Type | Default | Description |
@@ -96,7 +96,7 @@ Writes translated message as formatted UTF-8 JSON files.
 
 **Behavior**:
 - Each message is written to `<directory>/<id>.json`
-- Writing a second message with the same id overwrite exisiting files.
+- Writing a second message with the same id overwrites existing files.
 
 **Configuration**:
 ```yaml
@@ -140,7 +140,7 @@ in `src/core/prompt.ts`.
 
 ### LLMProxy
 
-Sends prompts to any OpenAI-compatible `POST /chat/completions` endpoint 
+Sends prompts to any self-hosted OpenAI-compatible `POST /chat/completions` endpoint 
 via HTTP.
 
 
@@ -172,7 +172,7 @@ Extracts the content `{text}` inside the prompts `<text>...</text>` tags and ret
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `prefix` | `string` | `[mock]` | Static prefix inserted infront of the text |
+| `prefix` | `string` | `[mock]` | Static prefix inserted in front of the text |
 
 **Configuration**:
 

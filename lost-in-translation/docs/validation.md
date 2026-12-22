@@ -2,8 +2,8 @@
 
 ## Distributed pipeline (Task 7)
 
-The validation pipeline chains three independent Docker container instances in a round trip tranlsation (en --> ru --> ja --> en). All three call
-`gemma3:4b` on the host's Ollama server and communicate exclusively thorugh their configured channels:
+The validation pipeline chains three independent Docker container instances in a round trip translation (en --> ru --> ja --> en). All three call
+`gemma3:4b` on the host's Ollama server and communicate exclusively through their configured channels:
 
 ![Distributed pipeline setup](./assets/lit-pipeline-setup.svg)
 
@@ -16,6 +16,8 @@ The validation pipeline chains three independent Docker container instances in a
 **Running the pipeline**:
 Ensure Ollama is running with `gemma3:4b` pulled and then start all three services from the preconfigured Docker Compose pipeline config from within the 
 `lost-in-translation/` project directory:
+
+> Make sure all necessary directories exist (See [Getting Started: Docker](../README.md#docker))
 
 ```bash
 docker compose -f docker-compose.pipeline.yaml up --build
@@ -33,7 +35,7 @@ cat << 'EOF' > data/input/sample.json
 EOF
 ```
 
-After passing though all three stages, the final message is written into `data/output`:
+After passing through all three stages, the final message is written into `data/output`:
 
 ```json
 {
@@ -42,14 +44,14 @@ After passing though all three stages, the final message is written into `data/o
   "text": "Early rising is worth three mon."
 }
 ```
-This setup satisfies the pipeline criteria (AC-17 - AC-20), as it deploys three independend autonomous processes using
-a real LLM, file entry and exit with HTTP in between, distinc languages per translation service returning to the original
+This setup satisfies the pipeline criteria (AC-17 - AC-20), as it deploys three independent autonomous processes using
+a real LLM, file entry and exit with HTTP in between, distinct languages per translation service returning to the original
 language (`en`, assuming the first message was sent in English) and preserving the original message `id`.
 
 
 ## Translation experiment (Task 8)
 
-For the translation experiment, 7 English input texts convering different linguistic categories were run through the
+For the translation experiment, 7 English input texts covering different linguistic categories were run through the
 [distributed pipeline](#distributed-pipeline-task-7) from Task 7.
 
 - **Model choice**: `gemma3:4b` replaced `qwen2.5:3b`, which got stuck in repetition loops when translating to Japanese, as it presented a difficult task.

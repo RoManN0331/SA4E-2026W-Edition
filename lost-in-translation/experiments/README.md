@@ -1,6 +1,6 @@
 # Translation Experiment
 
-During this experiment of the translation service, 7 English input texts convering different linguistic categories were run through the 3-stage pipeline (`en` --> `ru` --> `ja` --> `en`) using a locally hosted `gemma3:4b` LLM.
+During this experiment of the translation service, 7 English input texts covering different linguistic categories were run through the 3-stage pipeline (`en` --> `ru` --> `ja` --> `en`) using a locally hosted `gemma3:4b` LLM.
 
 ## Setup
 
@@ -27,19 +27,19 @@ The script assigns each defined message a random UUIDv7, drops it into `data/inp
 
 ## Observations
 
-**Has the origninal meaning been preserved?**
-Direct, factual and technical statements preseved meaning almost whithout much changes. Metaphors, idioms have kept their general idea. Cultural and humourous statements hovever lost their original thought entirely.
+**Has the original meaning been preserved?**
+Direct, factual and technical statements preserved meaning almost without much changes. Metaphors, idioms have kept their general idea. Cultural and humorous statements however lost their original thought entirely.
 
-**Which linguistic characters have changed?**
+**Which linguistic characteristics have changed?**
 Sentence structure and wording almost always shifted across the hops. Language seems to be strictly reduced to much simpler sentences than in their original form. Most strongly observed with the metaphorical message.
 
 **Have idiomatic expressions or cultural messages been lost?**
-Both culturally specific expressions broke down. `"The early bird catches the worm"` was transformed into `"Early rising is worth three mon"` which is likely a direct translation from the japanese proverb. American slang (`"called shotgun"`) disappeared entirely from the output for the cultural message.
+Both culturally specific expressions broke down. `"The early bird catches the worm"` was transformed into `"Early rising is worth three mon"` which is likely a direct translation from the Japanese proverb. American slang (`"called shotgun"`) disappeared entirely from the output for the cultural message.
 
 **Have new interpretations or ambiguities been introduced?**
-`"I saw the man on the mountain with a telescope"` was transformed into `"I looked at the man with a telescope in the mountain"` seemingly shifting the phrase toward the man holding the telescope rather than the observed person.
+`"I saw the man on the mountain with a telescope"` was transformed into `"I looked at a man with a telescope in the mountains"` seemingly shifting the phrase toward the man holding the telescope rather than the observed person.
 The cultural sentence produced a contradiction during one of the hops: `waited in the back seat ... as she got into the driver's seat`.
 
 **Can you identify particularly interesting or unexpected transformations?**
-- The humorous statement was transformed into an ordinary proverb. 
+- The humorous statement was transformed into a figure of speech. 
 - Translating the cultural statement failed completely.

@@ -40,6 +40,12 @@ The translation service writes the translated message to `data/output/`.
 
 ### Docker
 
+Before building and running the container, make sure to create any directory that's going to be mounted to avoid permission mismatches.
+```bash
+mkdir -p data/input data/output data/logs dist/plugins
+```
+
+
 Build and run a single containerized image:
 
 ```bash
